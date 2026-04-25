@@ -1,0 +1,12 @@
+enabled: true
+pollUpdates: false
+pollIntervalMs: 5000
+apiBase: https://api.telegram.org
+bots:
+  - id: default
+    token: ${TELEGRAM_BOT_TOKEN}
+    defaultChatId: ${TELEGRAM_DEFAULT_CHAT_ID}
+  - id: atlas
+    token: ${TELEGRAM_ATLAS_BOT_TOKEN}
+  - id: ares
+    token: ${TELEGRAM_ARES_BOT_TOKEN}

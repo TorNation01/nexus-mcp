@@ -1,0 +1,4 @@
+enabled: true
+
+defaultLogsTail: 200
+maxLogsBytes: 262144

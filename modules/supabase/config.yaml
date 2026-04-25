@@ -1,0 +1,5 @@
+enabled: true
+url: ${SUPABASE_URL}
+serviceRoleKey: ${SUPABASE_SERVICE_ROLE_KEY}
+defaultBucket: ${SUPABASE_DEFAULT_BUCKET}
+maxRows: 500

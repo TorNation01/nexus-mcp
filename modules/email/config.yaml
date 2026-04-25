@@ -1,0 +1,16 @@
+enabled: true
+maxFetch: 25
+smtp:
+  host: ${SMTP_HOST}
+  port: ${SMTP_PORT}
+  secure: false
+  user: ${SMTP_USER}
+  pass: ${SMTP_PASS}
+  from: ${SMTP_FROM}
+imap:
+  host: ${IMAP_HOST}
+  port: ${IMAP_PORT}
+  secure: true
+  user: ${IMAP_USER}
+  pass: ${IMAP_PASS}
+  mailbox: INBOX

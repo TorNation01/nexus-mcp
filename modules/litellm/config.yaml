@@ -1,0 +1,5 @@
+enabled: true
+baseUrl: ${LITELLM_BASE_URL}
+apiKey: ${LITELLM_API_KEY}
+defaultModel: ${LITELLM_DEFAULT_MODEL}
+timeoutMs: 60000

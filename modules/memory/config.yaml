@@ -1,0 +1,4 @@
+enabled: true
+file: ./data/memory.sqlite
+defaultNamespace: shared
+maxValueBytes: 65536

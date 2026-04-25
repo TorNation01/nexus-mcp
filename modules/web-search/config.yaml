@@ -1,0 +1,6 @@
+enabled: true
+provider: ${WEB_SEARCH_PROVIDER}
+apiKey: ${WEB_SEARCH_API_KEY}
+defaultCount: 10
+fetchTimeoutMs: 15000
+maxFetchBytes: 524288

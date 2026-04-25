@@ -1,0 +1,8 @@
+enabled: true
+allowedDirs:
+  - /tmp/nexus-shared
+  - /var/lib/nexus-shared
+  - /opt/nexus-mcp/logs
+maxFileBytes: 10485760
+allowDelete: true
+allowWrite: true

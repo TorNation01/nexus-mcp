@@ -1,0 +1,49 @@
+enabled: true
+defaultTimeoutMs: 30000
+maxOutputBytes: 1048576
+allowedCommands:
+  - command: ls
+    description: List directory contents
+    allowedArgs: ["-l", "-la", "-a", "-h"]
+    allowAnyTrailing: true
+    timeoutMs: 5000
+  - command: cat
+    description: Print file contents
+    allowedArgs: []
+    allowAnyTrailing: true
+    timeoutMs: 5000
+  - command: pwd
+    description: Print working directory
+    allowedArgs: []
+    allowAnyTrailing: false
+    timeoutMs: 2000
+  - command: whoami
+    description: Print current user
+    allowedArgs: []
+    allowAnyTrailing: false
+    timeoutMs: 2000
+  - command: uptime
+    description: System uptime
+    allowedArgs: []
+    allowAnyTrailing: false
+    timeoutMs: 2000
+  - command: df
+    description: Disk free
+    allowedArgs: ["-h", "-T", "-k"]
+    allowAnyTrailing: true
+    timeoutMs: 5000
+  - command: free
+    description: Memory free
+    allowedArgs: ["-h", "-m", "-g"]
+    allowAnyTrailing: false
+    timeoutMs: 2000
+  - command: systemctl
+    description: systemd control (status only)
+    allowedArgs: ["status", "is-active", "is-enabled"]
+    allowAnyTrailing: true
+    timeoutMs: 10000
+  - command: journalctl
+    description: Read systemd journal
+    allowedArgs: ["-u", "-n", "--no-pager", "-p", "--since", "-f"]
+    allowAnyTrailing: true
+    timeoutMs: 15000

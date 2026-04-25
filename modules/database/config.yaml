@@ -1,0 +1,7 @@
+enabled: true
+connections:
+  - name: local-sqlite
+    driver: sqlite
+    file: ./data/nexus.sqlite
+    allowWrites: false
+    maxRows: 500

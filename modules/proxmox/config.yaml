@@ -1,0 +1,7 @@
+enabled: true
+baseUrl: ${PROXMOX_BASE_URL}
+tokenId: ${PROXMOX_TOKEN_ID}
+tokenSecret: ${PROXMOX_TOKEN_SECRET}
+rejectUnauthorized: true
+defaultNode: ${PROXMOX_DEFAULT_NODE}
+timeoutMs: 15000

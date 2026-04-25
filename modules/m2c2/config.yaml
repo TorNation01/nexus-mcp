@@ -1,0 +1,4 @@
+enabled: true
+baseUrl: ${M2C2_API_URL}
+apiToken: ${M2C2_API_TOKEN}
+timeoutMs: 10000

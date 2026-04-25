@@ -1,0 +1,4 @@
+enabled: true
+token: ${GITHUB_TOKEN}
+defaultOwner: ${GITHUB_DEFAULT_OWNER}
+userAgent: nexus-mcp

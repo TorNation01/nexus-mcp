@@ -1,0 +1,13 @@
+enabled: true
+routes:
+  - name: ops-telegram
+    channel: telegram
+    config:
+      botId: default
+  - name: alerts-email
+    channel: email
+    config:
+      to: nathan@anakatech.llc
+  - name: console
+    channel: log
+    config: {}

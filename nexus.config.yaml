@@ -1,0 +1,85 @@
+server:
+  host: ${NEXUS_HOST}
+  port: ${NEXUS_PORT}
+  transport: ${NEXUS_TRANSPORT}
+  logLevel: ${NEXUS_LOG_LEVEL}
+
+clients:
+  - id: nathan-claude
+    token: ${NATHAN_TOKEN}
+    role: admin
+  - id: astra-hermes
+    token: ${HERMES_TOKEN}
+    role: agent
+  - id: astra-sentinel
+    token: ${SENTINEL_TOKEN}
+    role: infra
+  - id: atlas
+    token: ${ATLAS_TOKEN}
+    role: admin
+  - id: ares
+    token: ${ARES_TOKEN}
+    role: agent
+  - id: evei
+    token: ${EVEI_TOKEN}
+    role: agent
+
+roles:
+  admin:
+    modules: "*"
+  agent:
+    modules:
+      - system
+      - telegram
+      - email
+      - notifications
+      - database
+      - github
+      - web-search
+      - memory
+  infra:
+    modules:
+      - system
+      - proxmox
+      - docker
+      - shell
+      - filesystem
+      - litellm
+
+rateLimits:
+  default:
+    requestsPerMinute: 120
+    burst: 20
+  modules:
+    telegram:
+      requestsPerMinute: 30
+      burst: 5
+    proxmox:
+      requestsPerMinute: 60
+      burst: 10
+    shell:
+      requestsPerMinute: 10
+      burst: 2
+    blockchain:
+      requestsPerMinute: 30
+      burst: 5
+
+modules:
+  enabled:
+    - system
+    - filesystem
+    - shell
+    - telegram
+    - email
+    - notifications
+    - proxmox
+    - docker
+    - litellm
+    - database
+    - github
+    - supabase
+    - blockchain
+    - m2c2
+    - web-search
+    - memory
+  disabled: []
