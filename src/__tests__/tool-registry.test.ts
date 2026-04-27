@@ -31,6 +31,17 @@ describe('ToolRegistrar', () => {
     registrar.tool('test.t', 'desc', {}, async () => ok({}));
     expect(() => registrar.tool('test.t', 'desc', {}, async () => ok({}))).toThrow(/Duplicate/);
   });
+
+  it('allows per-tool module override for RBAC and rate limits', () => {
+    const registrar = new ToolRegistrar({
+      module: 'mcp-bridge',
+      logger: silent,
+      rateLimiter: new RateLimiter({ default: { requestsPerMinute: 60, burst: 10 }, modules: {} }),
+    });
+    registrar.tool('mcp-foo.list', 'desc', {}, async () => ok({}), { module: 'mcp-foo' });
+    expect(registrar.tools[0].module).toBe('mcp-foo');
+    expect(registrar.tools[0].name).toBe('mcp-foo.list');
+  });
 });
 
 describe('bindToolsToServer', () => {

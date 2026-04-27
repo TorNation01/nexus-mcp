@@ -30,6 +30,8 @@ roles:
   agent:
     modules:
       - system
+      - mcp-bridge
+      - mcp-*
       - telegram
       - email
       - notifications
@@ -40,6 +42,8 @@ roles:
   infra:
     modules:
       - system
+      - mcp-bridge
+      - mcp-*
       - proxmox
       - docker
       - shell
@@ -63,6 +67,9 @@ rateLimits:
     blockchain:
       requestsPerMinute: 30
       burst: 5
+    mcp-bridge:
+      requestsPerMinute: 60
+      burst: 15
 
 modules:
   enabled:
@@ -82,4 +89,5 @@ modules:
     - m2c2
     - web-search
     - memory
+    - mcp-bridge
   disabled: []

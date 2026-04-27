@@ -15,7 +15,14 @@ export class AccessControl {
     const role = this.config.roles[client.role];
     if (!role) return false;
     if (role.modules === '*') return true;
-    return role.modules.includes(moduleName);
+    for (const entry of role.modules) {
+      if (entry === moduleName) return true;
+      if (entry.endsWith('*') && entry.length > 1) {
+        const prefix = entry.slice(0, -1);
+        if (moduleName.startsWith(prefix)) return true;
+      }
+    }
+    return false;
   }
 
   canAccessTool(client: ClientIdentity, toolName: string): boolean {

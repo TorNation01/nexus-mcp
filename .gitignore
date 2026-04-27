@@ -18,3 +18,6 @@ modules/memory/data/
 *.zip
 files.zip
 
+# Operator dashboard feature queue (keep directory, ignore contents)
+data/*.jsonl
+

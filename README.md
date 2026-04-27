@@ -29,8 +29,15 @@ Two transports are exposed on the HTTP server:
 | `POST /mcp` | StreamableHTTP (preferred) | Modern MCP clients (Claude Code, Cursor, MCP Inspector) |
 | `GET /sse` + `POST /messages` | SSE (legacy) | Older MCP clients (claude.ai web) |
 | stdio | stdio | Local CLI subprocess (set `NEXUS_TRANSPORT=stdio`) |
+| `GET /dashboard` | HTML | Operator UI (tools, clients, MCP bridges, feature requests) |
+| `GET /api/nexus/summary` | JSON | Same auth as MCP; powers the dashboard |
+| `POST /api/nexus/feature-request` | JSON | Admin-only; appends `data/feature-requests.jsonl` |
 
 Authenticate with `Authorization: Bearer <token>` (HTTP) or `?token=<token>` (SSE GET).
+
+**Cursor:** see [docs/CURSOR_MCP_SETUP.md](docs/CURSOR_MCP_SETUP.md) for Streamable HTTP and stdio examples.
+
+**Aggregating other MCPs:** configure [`modules/mcp-bridge/`](modules/mcp-bridge/README.md) and grant roles `mcp-*` or specific `mcp-your-id` modules in `nexus.config.yaml`.
 
 ## Adding a new module
 

@@ -26,6 +26,7 @@ Each file follows the lightweight Michael Nygard template:
 | [0003](0003-confirm-flag-for-destructive-tools.md) | Explicit `confirm: true` parameter on destructive tools | Accepted |
 | [0004](0004-per-call-private-keys-for-blockchain.md) | Blockchain private keys passed per call, never stored | Accepted |
 | [0005](0005-lazy-dynamic-imports-for-native-drivers.md) | Lazy dynamic imports for optional native drivers | Accepted |
+| [0007](0007-mcp-bridge-and-operator-dashboard.md) | MCP bridge aggregation + operator dashboard | Accepted |
 
 ## Adding a new ADR
 

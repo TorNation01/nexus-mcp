@@ -18,6 +18,7 @@ import type {
   NexusModule,
   SharedServices,
 } from './types.js';
+import { tryHandleOperatorRequest } from './operator-dashboard.js';
 import { ConfigManager } from './utils/config.js';
 import { EventBus } from './utils/event-bus.js';
 import { HttpClient } from './utils/http-client.js';
@@ -189,7 +190,7 @@ async function startHttp(state: RuntimeState): Promise<void> {
 
   log.info(
     { host: cfg.server.host, port: cfg.server.port },
-    'nexus-mcp listening (StreamableHTTP at /mcp, SSE at /sse, health at /health)',
+    'nexus-mcp listening (StreamableHTTP /mcp, SSE /sse, health /health, operator /dashboard)',
   );
 }
 
@@ -210,9 +211,18 @@ async function handleRequest(
 
   if (req.method === 'GET' && path === '/') {
     res.writeHead(200, { 'content-type': 'application/json' });
-    res.end(JSON.stringify({ name: 'nexus-mcp', version: '0.1.0', endpoints: ['/mcp', '/sse', '/health'] }));
+    res.end(
+      JSON.stringify({
+        name: 'nexus-mcp',
+        version: '0.1.0',
+        endpoints: ['/mcp', '/sse', '/health', '/dashboard', '/api/nexus/summary'],
+      }),
+    );
     return;
   }
+
+  const dashHandled = await tryHandleOperatorRequest(req, res, state, (r) => authenticateRequest(r, state));
+  if (dashHandled) return;
 
   if (path === '/mcp') {
     return handleStreamableHttp(req, res, state, streamableTransports, log);

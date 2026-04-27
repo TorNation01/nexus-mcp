@@ -1,0 +1,14 @@
+# Aggregate other MCP servers into Nexus. Each server entry gets RBAC module name `mcp-{id}`.
+# Restart Nexus after editing. See README.md and docs/CURSOR_MCP_SETUP.md.
+enabled: true
+servers: []
+# Example (stdio):
+#   - id: my-helper
+#     transport: stdio
+#     command: npx
+#     args: ["-y", "@some/mcp-package"]
+# Example (Streamable HTTP to another MCP):
+#   - id: remote-hub
+#     transport: streamableHttp
+#     url: https://mcp.example.com/mcp
+#     bearerToken: ${REMOTE_MCP_TOKEN}

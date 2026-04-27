@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "dev:stdio": "cross-env NEXUS_TRANSPORT=stdio tsx src/server.ts",
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-static.mjs",
     "start": "node dist/src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",

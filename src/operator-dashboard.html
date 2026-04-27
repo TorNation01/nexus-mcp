@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexus Operator</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4d;
+      --text: #e7ecf3;
+      --muted: #8b9cb3;
+      --accent: #3d8bfd;
+      --ok: #3ecf8e;
+      --warn: #f5a524;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    input[type="password"], input[type="text"], textarea {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+    }
+    input[type="password"] { min-width: 220px; }
+    textarea { width: 100%; min-height: 100px; resize: vertical; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    button.secondary { background: var(--border); color: var(--text); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    main { padding: 1rem 1.5rem 2rem; max-width: 1400px; margin: 0 auto; }
+    nav.tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+    nav.tabs button {
+      background: var(--panel);
+      color: var(--muted);
+    }
+    nav.tabs button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    section.panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    section.panel h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--muted); font-weight: 600; }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+    .stat {
+      background: var(--bg);
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .stat b { display: block; font-size: 1.5rem; color: var(--ok); }
+    .stat span { font-size: 0.75rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+    tr:hover td { background: rgba(61, 139, 253, 0.06); }
+    .pill { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--border); font-size: 0.7rem; margin: 0.1rem; }
+    .err { color: #f87171; font-size: 0.875rem; margin-top: 0.5rem; }
+    .okmsg { color: var(--ok); font-size: 0.875rem; margin-top: 0.5rem; }
+    .search { margin-bottom: 0.75rem; max-width: 400px; }
+    .hidden { display: none !important; }
+    code { font-size: 0.8em; background: var(--bg); padding: 0.1rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nexus Operator</h1>
+    <div class="token-row">
+      <label for="token">Bearer token</label>
+      <input id="token" type="password" autocomplete="off" placeholder="Paste client token" />
+      <button type="button" id="saveToken" class="secondary">Remember locally</button>
+      <button type="button" id="loadData">Refresh</button>
+    </div>
+  </header>
+  <main>
+    <p style="color:var(--muted);font-size:0.875rem;margin:0 0 1rem;">
+      Operator view: tools, clients, bridged MCPs, and feature requests. Token is stored only in this browser (sessionStorage).
+    </p>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="overview" class="active">Overview</button>
+      <button type="button" data-tab="tools">Tools</button>
+      <button type="button" data-tab="clients">Clients &amp; access</button>
+      <button type="button" data-tab="bridges">MCP bridges</button>
+      <button type="button" data-tab="request">Request a tool</button>
+    </nav>
+    <div id="err" class="err hidden"></div>
+    <div id="overview" class="tab-content">
+      <section class="panel">
+        <h2>At a glance</h2>
+        <div class="stat-grid" id="stats"></div>
+      </section>
+    </div>
+    <div id="tools" class="tab-content hidden">
+      <section class="panel">
+        <h2>All tools <span id="toolCount" style="color:var(--muted);font-weight:400"></span></h2>
+        <input class="search" id="toolFilter" type="text" placeholder="Filter by name, module, description…" />
+        <div style="overflow-x:auto;max-height:70vh;overflow-y:auto;">
+          <table><thead><tr><th>Tool</th><th>Module</th><th>Roles</th><th>Description</th></tr></thead><tbody id="toolRows"></tbody></table>
+        </div>
+      </section>
+    </div>
+    <div id="clients" class="tab-content hidden">
+      <section class="panel">
+        <h2>Registered clients</h2>
+        <table><thead><tr><th>Client id</th><th>Role</th><th>Module access</th></tr></thead><tbody id="clientRows"></tbody></table>
+      </section>
+    </div>
+    <div id="bridges" class="tab-content hidden">
+      <section class="panel">
+        <h2>Configured MCP bridges</h2>
+        <p style="color:var(--muted);font-size:0.875rem;">From <code>modules/mcp-bridge/config.yaml</code>. Edit file and restart Nexus to add upstream MCPs.</p>
+        <table><thead><tr><th>Id</th><th>Transport</th><th>Target</th></tr></thead><tbody id="bridgeRows"></tbody></table>
+      </section>
+    </div>
+    <div id="request" class="tab-content hidden">
+      <section class="panel">
+        <h2>Request a tool or integration</h2>
+        <p style="color:var(--muted);font-size:0.875rem;">Admin only. Appends one line to <code>data/feature-requests.jsonl</code> on the server.</p>
+        <label for="reqTitle">Title</label><br />
+        <input id="reqTitle" type="text" style="width:100%;max-width:480px;margin:0.25rem 0 0.75rem;" />
+        <label for="reqDetail">Details</label><br />
+        <textarea id="reqDetail"></textarea><br />
+        <button type="button" id="submitReq">Submit</button>
+        <div id="reqMsg" class="okmsg hidden"></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const tokenKey = 'nexus-operator-token';
+    const tokenInput = $('token');
+    tokenInput.value = sessionStorage.getItem(tokenKey) || '';
+
+    $('saveToken').onclick = () => {
+      sessionStorage.setItem(tokenKey, tokenInput.value.trim());
+      $('err').classList.add('hidden');
+    };
+
+    function authHeaders() {
+      const t = tokenInput.value.trim();
+      if (!t) throw new Error('Set a bearer token first');
+      return { Authorization: 'Bearer ' + t, Accept: 'application/json' };
+    }
+
+    async function api(path, opts = {}) {
+      const r = await fetch(path, { ...opts, headers: { ...authHeaders(), ...opts.headers } });
+      const text = await r.text();
+      let data;
+      try { data = JSON.parse(text); } catch { data = { raw: text }; }
+      if (!r.ok) throw new Error(data.error || data.message || r.status + ' ' + text.slice(0, 200));
+      return data;
+    }
+
+    function showErr(msg) {
+      const e = $('err');
+      e.textContent = msg;
+      e.classList.remove('hidden');
+    }
+    function hideErr() { $('err').classList.add('hidden'); }
+
+    let lastSummary = null;
+
+    async function loadData() {
+      hideErr();
+      $('reqMsg').classList.add('hidden');
+      try {
+        lastSummary = await api('/api/nexus/summary');
+        renderOverview(lastSummary);
+        renderTools(lastSummary);
+        renderClients(lastSummary);
+        renderBridges(lastSummary);
+      } catch (e) {
+        showErr(e.message || String(e));
+      }
+    }
+
+    function renderOverview(s) {
+      const st = $('stats');
+      st.innerHTML = '';
+      const add = (label, val) => {
+        const d = document.createElement('div');
+        d.className = 'stat';
+        d.innerHTML = '<b>' + val + '</b><span>' + label + '</span>';
+        st.appendChild(d);
+      };
+      add('Tools', s.tools?.length ?? 0);
+      add('Clients', s.clients?.length ?? 0);
+      add('Roles', Object.keys(s.roles || {}).length);
+      add('Bridge servers', s.bridges?.length ?? 0);
+      add('Modules', s.modules?.length ?? 0);
+    }
+
+    function rolesForModule(s, mod) {
+      const roles = s.roles || {};
+      const out = [];
+      for (const [roleName, cfg] of Object.entries(roles)) {
+        if (cfg.modules === '*') { out.push(roleName); continue; }
+        const list = cfg.modules || [];
+        for (const entry of list) {
+          if (entry === mod) { out.push(roleName); break; }
+          if (typeof entry === 'string' && entry.endsWith('*') && entry.length > 1) {
+            if (mod.startsWith(entry.slice(0, -1))) { out.push(roleName); break; }
+          }
+        }
+      }
+      return out;
+    }
+
+    function renderTools(s) {
+      const tools = s.tools || [];
+      $('toolCount').textContent = '(' + tools.length + ')';
+      const tbody = $('toolRows');
+      tbody.innerHTML = '';
+      const filter = ($('toolFilter').value || '').toLowerCase();
+      for (const t of tools) {
+        const row = [t.name, t.module, (t.roles || []).join(', '), t.description || ''];
+        if (filter && !row.join(' ').toLowerCase().includes(filter)) continue;
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td><code>' + escapeHtml(t.name) + '</code></td><td>' + escapeHtml(t.module) + '</td><td>' +
+          (t.roles || []).map(r => '<span class="pill">' + escapeHtml(r) + '</span>').join(' ') + '</td><td>' + escapeHtml((t.description || '').slice(0, 240)) + (t.description?.length > 240 ? '…' : '') + '</td>';
+        tbody.appendChild(tr);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    $('toolFilter').oninput = () => { if (lastSummary) renderTools(lastSummary); };
+
+    function renderClients(s) {
+      const tbody = $('clientRows');
+      tbody.innerHTML = '';
+      for (const c of s.clients || []) {
+        const modStr = c.modulesDisplay || (c.modules === '*' ? 'All (*)' : (c.modules || []).join(', '));
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td><code>' + escapeHtml(c.id) + '</code></td><td>' + escapeHtml(c.role) + '</td><td style="font-size:0.8rem;">' + escapeHtml(modStr) + '</td>';
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderBridges(s) {
+      const tbody = $('bridgeRows');
+      tbody.innerHTML = '';
+      for (const b of s.bridges || []) {
+        const target = b.url || [b.command, ...(b.args || [])].filter(Boolean).join(' ');
+        const tr = document.createElement('tr');
+        tr.innerHTML = '<td><code>' + escapeHtml(b.id) + '</code></td><td>' + escapeHtml(b.transport) + '</td><td><code style="word-break:break-all;">' + escapeHtml(target) + '</code></td>';
+        tbody.appendChild(tr);
+      }
+    }
+
+    $('loadData').onclick = () => loadData();
+
+    $('tabs').onclick = (ev) => {
+      const btn = ev.target.closest('button[data-tab]');
+      if (!btn) return;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      $(btn.dataset.tab).classList.remove('hidden');
+    };
+
+    $('submitReq').onclick = async () => {
+      $('reqMsg').classList.add('hidden');
+      hideErr();
+      try {
+        await api('/api/nexus/feature-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: $('reqTitle').value.trim(),
+            detail: $('reqDetail').value.trim(),
+          }),
+        });
+        $('reqMsg').textContent = 'Saved. Thank you.';
+        $('reqMsg').classList.remove('hidden');
+        $('reqTitle').value = '';
+        $('reqDetail').value = '';
+      } catch (e) {
+        showErr(e.message || String(e));
+      }
+    };
+
+    loadData();
+  </script>
+</body>
+</html>

@@ -24,7 +24,7 @@ allowedCommands:
 
 ## Defaults that ship
 
-`ls`, `cat`, `pwd`, `whoami`, `uptime`, `df`, `free`, `systemctl status/is-active/is-enabled`, `journalctl` (read-only).
+`ls`, `cat`, `pwd`, `whoami`, `uptime`, `df`, `free`, `systemctl status/is-active/is-enabled`, `journalctl` (read-only), plus common dev helpers: **`git`** (status/diff/log/branch, etc.), **`npm`** (run/ci/install/test/ls/outdated — no unrestricted `exec`), **`node`** (`--version` / `-e`), **`rg`**, **`curl`** (GET-style probes with bounded flags).
 
 Override `modules/shell/config.yaml` to add commands. Be deliberate — every entry is an attack surface.
 

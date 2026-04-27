@@ -47,3 +47,86 @@ allowedCommands:
     allowedArgs: ["-u", "-n", "--no-pager", "-p", "--since", "-f"]
     allowAnyTrailing: true
     timeoutMs: 15000
+  - command: git
+    description: Git read-only and local state (no push)
+    allowedArgs:
+      [
+        "status",
+        "diff",
+        "log",
+        "show",
+        "branch",
+        "rev-parse",
+        "remote",
+        "-C",
+        "--no-pager",
+        "-n",
+        "--oneline",
+        "--stat",
+        "fetch",
+        "pull",
+      ]
+    allowAnyTrailing: true
+    timeoutMs: 60000
+  - command: npm
+    description: npm scripts and install (use on trusted repos only)
+    allowedArgs:
+      [
+        "run",
+        "ci",
+        "install",
+        "test",
+        "ls",
+        "outdated",
+        "version",
+        "pkg",
+      ]
+    allowAnyTrailing: true
+    timeoutMs: 120000
+  - command: node
+    description: Node.js binary
+    allowedArgs: ["--version", "-e", "-p", "--eval", "--print"]
+    allowAnyTrailing: false
+    timeoutMs: 30000
+  - command: rg
+    description: ripgrep search
+    allowedArgs:
+      [
+        "-l",
+        "-n",
+        "-S",
+        "-i",
+        "-c",
+        "--count",
+        "--files",
+        "--glob",
+        "-g",
+        "--max-count",
+        "--heading",
+        "--no-heading",
+        "--hidden",
+        "--follow",
+        "-C",
+        "-A",
+        "-B",
+      ]
+    allowAnyTrailing: true
+    timeoutMs: 60000
+  - command: curl
+    description: HTTP client (read-only probes)
+    allowedArgs:
+      [
+        "-s",
+        "-S",
+        "-f",
+        "-m",
+        "--max-time",
+        "-H",
+        "-X",
+        "GET",
+        "-o",
+        "-w",
+        "-L",
+      ]
+    allowAnyTrailing: true
+    timeoutMs: 30000

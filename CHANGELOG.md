@@ -4,6 +4,27 @@ All notable changes to Nexus MCP will be documented here. Format follows [Keep a
 
 ## [Unreleased]
 
+### Added (MCP composition & operator UI)
+
+- **`modules/mcp-bridge/`** — At startup, connects to upstream MCP servers as a
+  client (stdio subprocess, Streamable HTTP, or legacy SSE), lists their tools,
+  and re-publishes each tool under `mcp-{id}.{tool}` with RBAC module `mcp-{id}`.
+  Includes `mcp-bridge.list_connections` meta-tool.
+- **`ToolRegistrar`** — optional per-tool `module` override (5th argument) so one
+  loader module can register tools under multiple RBAC module keys.
+- **`AccessControl`** — prefix wildcards in role module lists (e.g. `mcp-*`
+  matches `mcp-foo`, `mcp-bar`).
+- **Operator dashboard** — `GET /dashboard` static UI + `GET /api/nexus/summary`
+  (tools, clients, roles matrix, bridge config summary) and
+  `POST /api/nexus/feature-request` (admin-only JSONL append under `data/`).
+- **`scripts/copy-static.mjs`** — copies `src/operator-dashboard.html` beside
+  compiled `server.js` during `npm run build`.
+- **`docs/CURSOR_MCP_SETUP.md`** — Cursor HTTP + stdio MCP wiring, Proxmox env
+  mapping table, bridge overview.
+- **ADR-0007** — documents bridge + dashboard trade-offs.
+- **`modules/shell/config.yaml`** — extended developer presets: `git`, `npm`,
+  `node`, `rg`, `curl` (still whitelist + metacharacter rules).
+
 ### Added (Phase 1 — Core foundation)
 
 - Project scaffolding: `package.json`, strict `tsconfig.json` (ESM, NodeNext), `.gitignore`, `.env.example`.

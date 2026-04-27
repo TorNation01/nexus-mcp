@@ -47,18 +47,20 @@ export class ToolRegistrar {
     description: string,
     schema: S,
     handler: ToolHandler,
+    meta?: { module?: string },
   ): void {
     if (this.tools.some((t) => t.name === name)) {
       throw new Error(`Duplicate tool registration: ${name}`);
     }
+    const moduleName = meta?.module ?? this.moduleName;
     this.tools.push({
-      module: this.moduleName,
+      module: moduleName,
       name,
       description,
       schema: schema as unknown as ZodRawShape,
       handler,
     });
-    this.logger.debug({ tool: name }, 'tool registered');
+    this.logger.debug({ tool: name, module: moduleName }, 'tool registered');
   }
 }
 
