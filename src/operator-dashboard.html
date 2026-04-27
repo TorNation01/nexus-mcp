@@ -16,13 +16,15 @@
       --warn: #f5a524;
     }
     * { box-sizing: border-box; }
+    html { font-size: 110%; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
+      font-size: 1.0625rem;
     }
     header {
       padding: 1rem 1.5rem;
@@ -33,7 +35,8 @@
       gap: 1rem;
       justify-content: space-between;
     }
-    h1 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+    h1 { font-size: 1.65rem; font-weight: 600; margin: 0; }
+    header label { font-size: 1.05rem; }
     .token-row {
       display: flex;
       flex-wrap: wrap;
@@ -44,21 +47,21 @@
       background: var(--panel);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.5rem 0.75rem;
+      padding: 0.6rem 0.85rem;
       border-radius: 6px;
-      font-size: 0.875rem;
+      font-size: 1.05rem;
     }
-    input[type="password"] { min-width: 220px; }
+    input[type="password"] { min-width: 260px; }
     textarea { width: 100%; min-height: 100px; resize: vertical; }
     button {
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1.1rem;
       border-radius: 6px;
       font-weight: 500;
       cursor: pointer;
-      font-size: 0.875rem;
+      font-size: 1.05rem;
     }
     button.secondary { background: var(--border); color: var(--text); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -72,6 +75,8 @@
     nav.tabs button {
       background: var(--panel);
       color: var(--muted);
+      font-size: 1.05rem;
+      padding: 0.55rem 1rem;
     }
     nav.tabs button.active {
       background: var(--accent);
@@ -84,11 +89,11 @@
       padding: 1rem;
       margin-bottom: 1rem;
     }
-    section.panel h2 { margin: 0 0 0.75rem; font-size: 1rem; color: var(--muted); font-weight: 600; }
+    section.panel h2 { margin: 0 0 0.75rem; font-size: 1.2rem; color: var(--muted); font-weight: 600; }
     .stat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.85rem;
     }
     .stat {
       background: var(--bg);
@@ -96,18 +101,25 @@
       border-radius: 6px;
       border: 1px solid var(--border);
     }
-    .stat b { display: block; font-size: 1.5rem; color: var(--ok); }
-    .stat span { font-size: 0.75rem; color: var(--muted); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
-    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .stat b { display: block; font-size: 2rem; color: var(--ok); }
+    .stat span { font-size: 0.95rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
     tr:hover td { background: rgba(61, 139, 253, 0.06); }
-    .pill { display: inline-block; padding: 0.15rem 0.45rem; border-radius: 4px; background: var(--border); font-size: 0.7rem; margin: 0.1rem; }
-    .err { color: #f87171; font-size: 0.875rem; margin-top: 0.5rem; }
-    .okmsg { color: var(--ok); font-size: 0.875rem; margin-top: 0.5rem; }
+    .pill { display: inline-block; padding: 0.2rem 0.5rem; border-radius: 4px; background: var(--border); font-size: 0.88rem; margin: 0.12rem; }
+    .err { color: #f87171; font-size: 1.05rem; margin-top: 0.5rem; }
+    .okmsg { color: var(--ok); font-size: 1.05rem; margin-top: 0.5rem; }
     .search { margin-bottom: 0.75rem; max-width: 400px; }
     .hidden { display: none !important; }
-    code { font-size: 0.8em; background: var(--bg); padding: 0.1rem 0.35rem; border-radius: 4px; }
+    code { font-size: 0.95em; background: var(--bg); padding: 0.12rem 0.4rem; border-radius: 4px; }
+    .st-pill { display: inline-block; padding: 0.25rem 0.55rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; }
+    .st-ok { background: rgba(62, 207, 142, 0.2); color: var(--ok); }
+    .st-err { background: rgba(248, 113, 113, 0.15); color: #f87171; }
+    .st-muted { background: var(--border); color: var(--muted); }
+    .hint { color: var(--muted); font-size: 1.02rem; margin: 0 0 0.75rem; }
+    .muted-intro { color: var(--muted); font-size: 1.05rem; margin: 0 0 1rem; line-height: 1.6; }
+    .td-note { font-size: 0.98rem; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -121,8 +133,8 @@
     </div>
   </header>
   <main>
-    <p style="color:var(--muted);font-size:0.875rem;margin:0 0 1rem;">
-      Operator view: tools, clients, bridged MCPs, and feature requests. Token is stored only in this browser (sessionStorage).
+    <p class="muted-intro">
+      Use the <strong>same bearer token</strong> as for MCP (<code>Authorization: Bearer …</code>) — e.g. <code>NATHAN_TOKEN</code> from <code>.env</code> for client <code>nathan-claude</code>. Token is stored in this browser (sessionStorage) if you click Remember.
     </p>
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="overview" class="active">Overview</button>
@@ -136,6 +148,24 @@
       <section class="panel">
         <h2>At a glance</h2>
         <div class="stat-grid" id="stats"></div>
+      </section>
+      <section class="panel">
+        <h2>Modules (registry)</h2>
+        <p class="hint">Every discovered module directory appears here — including <strong>disabled</strong> and <strong>error</strong> (e.g. missing env). Only <strong>active</strong> modules contribute tools below.</p>
+        <div style="overflow-x:auto; max-height: 55vh; overflow-y:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Status</th>
+                <th>Tools</th>
+                <th>Version</th>
+                <th>Error / description</th>
+              </tr>
+            </thead>
+            <tbody id="moduleRows"></tbody>
+          </table>
+        </div>
       </section>
     </div>
     <div id="tools" class="tab-content hidden">
@@ -156,14 +186,14 @@
     <div id="bridges" class="tab-content hidden">
       <section class="panel">
         <h2>Configured MCP bridges</h2>
-        <p style="color:var(--muted);font-size:0.875rem;">From <code>modules/mcp-bridge/config.yaml</code>. Edit file and restart Nexus to add upstream MCPs.</p>
+        <p class="hint">From <code>modules/mcp-bridge/config.yaml</code>. Edit file and restart Nexus to add upstream MCPs.</p>
         <table><thead><tr><th>Id</th><th>Transport</th><th>Target</th></tr></thead><tbody id="bridgeRows"></tbody></table>
       </section>
     </div>
     <div id="request" class="tab-content hidden">
       <section class="panel">
         <h2>Request a tool or integration</h2>
-        <p style="color:var(--muted);font-size:0.875rem;">Admin only. Appends one line to <code>data/feature-requests.jsonl</code> on the server.</p>
+        <p class="hint">Admin only. Appends one line to <code>data/feature-requests.jsonl</code> on the server.</p>
         <label for="reqTitle">Title</label><br />
         <input id="reqTitle" type="text" style="width:100%;max-width:480px;margin:0.25rem 0 0.75rem;" />
         <label for="reqDetail">Details</label><br />
@@ -208,17 +238,49 @@
 
     let lastSummary = null;
 
+    function renderEmptyDashboard() {
+      const st = $('stats');
+      st.innerHTML = '';
+      const dash = (label) => {
+        const d = document.createElement('div');
+        d.className = 'stat';
+        d.innerHTML = '<b>—</b><span>' + label + '</span>';
+        st.appendChild(d);
+      };
+      dash('Tools');
+      dash('Clients');
+      dash('Roles');
+      dash('Bridge servers');
+      dash('Modules');
+      $('moduleRows').innerHTML =
+        '<tr><td colspan="5" style="color:var(--muted)">Enter a valid bearer token and click <strong>Refresh</strong> to load the registry.</td></tr>';
+      $('toolRows').innerHTML = '';
+      $('toolCount').textContent = '';
+      $('clientRows').innerHTML = '';
+      $('bridgeRows').innerHTML = '';
+    }
+
     async function loadData() {
       hideErr();
       $('reqMsg').classList.add('hidden');
+      const raw = tokenInput.value.trim() || sessionStorage.getItem(tokenKey) || '';
+      if (!raw) {
+        showErr(
+          'Paste your Nexus client bearer token (the same secret as NATHAN_TOKEN, HERMES_TOKEN, etc. in .env for that client id), then click Refresh.',
+        );
+        renderEmptyDashboard();
+        return;
+      }
       try {
         lastSummary = await api('/api/nexus/summary');
         renderOverview(lastSummary);
+        renderModules(lastSummary);
         renderTools(lastSummary);
         renderClients(lastSummary);
         renderBridges(lastSummary);
       } catch (e) {
         showErr(e.message || String(e));
+        renderEmptyDashboard();
       }
     }
 
@@ -236,6 +298,39 @@
       add('Roles', Object.keys(s.roles || {}).length);
       add('Bridge servers', s.bridges?.length ?? 0);
       add('Modules', s.modules?.length ?? 0);
+    }
+
+    function renderModules(s) {
+      const tbody = $('moduleRows');
+      tbody.innerHTML = '';
+      const mods = s.modules || [];
+      if (mods.length === 0) {
+        tbody.innerHTML =
+          '<tr><td colspan="5" style="color:var(--muted)">No modules in registry — check server logs.</td></tr>';
+        return;
+      }
+      for (const m of mods) {
+        const pillClass = m.status === 'active' ? 'st-ok' : m.status === 'error' ? 'st-err' : 'st-muted';
+        const note = m.error
+          ? '<span style="color:#f87171">' + escapeHtml(m.error) + '</span>'
+          : escapeHtml((m.description || '').slice(0, 200)) + (m.description && m.description.length > 200 ? '…' : '');
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td><code>' +
+          escapeHtml(m.name) +
+          '</code></td><td><span class="st-pill ' +
+          pillClass +
+          '">' +
+          escapeHtml(m.status) +
+          '</span></td><td>' +
+          String(m.toolCount ?? 0) +
+          '</td><td>' +
+          escapeHtml(m.version || '—') +
+          '</td><td class="td-note">' +
+          note +
+          '</td>';
+        tbody.appendChild(tr);
+      }
     }
 
     function rolesForModule(s, mod) {
@@ -282,7 +377,7 @@
       for (const c of s.clients || []) {
         const modStr = c.modulesDisplay || (c.modules === '*' ? 'All (*)' : (c.modules || []).join(', '));
         const tr = document.createElement('tr');
-        tr.innerHTML = '<td><code>' + escapeHtml(c.id) + '</code></td><td>' + escapeHtml(c.role) + '</td><td style="font-size:0.8rem;">' + escapeHtml(modStr) + '</td>';
+        tr.innerHTML = '<td><code>' + escapeHtml(c.id) + '</code></td><td>' + escapeHtml(c.role) + '</td><td class="td-note">' + escapeHtml(modStr) + '</td>';
         tbody.appendChild(tr);
       }
     }

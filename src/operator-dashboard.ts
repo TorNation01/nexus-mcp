@@ -17,16 +17,13 @@ export interface DashboardSnapshot {
   tools: RegisteredTool[];
 }
 
-let cachedDashboardHtml: string | null = null;
-
 function dashboardHtmlPath(): string {
   return join(dirname(fileURLToPath(import.meta.url)), 'operator-dashboard.html');
 }
 
+/** Read from disk each time so dev edits to operator-dashboard.html apply without a separate cache bust. */
 export function getOperatorDashboardHtml(): string {
-  if (cachedDashboardHtml) return cachedDashboardHtml;
-  cachedDashboardHtml = readFileSync(dashboardHtmlPath(), 'utf8');
-  return cachedDashboardHtml;
+  return readFileSync(dashboardHtmlPath(), 'utf8');
 }
 
 function json(res: ServerResponse, status: number, body: unknown): void {
@@ -156,8 +153,12 @@ export async function tryHandleOperatorRequest(
 
     const modules = state.registry.map((m) => ({
       name: m.name,
+      version: m.version,
+      description: m.description,
       status: m.status,
       toolCount: m.tools.length,
+      error: m.error,
+      loadedAt: m.loadedAt instanceof Date ? m.loadedAt.toISOString() : String(m.loadedAt),
     }));
 
     const bridges = loadBridgeSummary(rootDir, (raw) => state.secrets.resolveString(raw));

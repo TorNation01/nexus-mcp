@@ -4,6 +4,12 @@ All notable changes to Nexus MCP will be documented here. Format follows [Keep a
 
 ## [Unreleased]
 
+### Fixed (Operator dashboard)
+
+- Dashboard HTML is read from disk on every request (no in-memory stale cache).
+- Overview now includes a full **Modules (registry)** table (name, status, tool count, version, error/description).
+- Clearer copy: bearer token must match `.env` client secrets; empty/invalid token shows placeholders instead of a blank page.
+
 ### Added (MCP composition & operator UI)
 
 - **`modules/mcp-bridge/`** — At startup, connects to upstream MCP servers as a
