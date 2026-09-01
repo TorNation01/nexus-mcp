@@ -122,7 +122,7 @@ function validateArgs(allowed: Allowed, args: string[]): ValidationOk | Validati
     const arg = args[i] ?? '';
     if (!allowed.allowedArgs.includes(arg)) {
       const consumedSoFar = i;
-      if (allowed.allowAnyTrailing && consumedSoFar > 0) {
+      if (allowed.allowAnyTrailing && (allowed.allowedArgs.length === 0 || consumedSoFar > 0)) {
         const rest = args.slice(consumedSoFar);
         for (const r of rest) {
           if (containsShellMeta(r)) {

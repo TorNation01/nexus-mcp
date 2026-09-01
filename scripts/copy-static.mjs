@@ -1,13 +1,14 @@
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const srcHtml = join(root, 'src', 'operator-dashboard.html');
-const outDir = join(root, 'dist', 'src');
-const outHtml = join(outDir, 'operator-dashboard.html');
+const files = [
+  ['src/operator-dashboard.html', 'dist/src/operator-dashboard.html'],
+];
 
-if (existsSync(srcHtml)) {
-  mkdirSync(outDir, { recursive: true });
-  copyFileSync(srcHtml, outHtml);
+for (const [from, to] of files) {
+  const src = resolve(from);
+  const dest = resolve(to);
+  if (!existsSync(src)) continue;
+  mkdirSync(dirname(dest), { recursive: true });
+  copyFileSync(src, dest);
 }

@@ -58,8 +58,14 @@ interface HeldConnection {
   close: () => Promise<void>;
 }
 
-/** Passthrough input shape for proxied tools (child JSON Schema is described in text only). */
-const BRIDGE_INPUT_SHAPE = z.object({}).passthrough().shape as ZodRawShape;
+/**
+ * Input shape for proxied tools.
+ * Nexus registers tools through Zod shapes, so unknown top-level keys are stripped by the registry.
+ * Put upstream MCP arguments under `arguments`; the handler unwraps them before forwarding.
+ */
+const BRIDGE_INPUT_SHAPE = {
+  arguments: z.record(z.unknown()).optional().describe('Arguments to pass through to the upstream MCP tool.'),
+} satisfies ZodRawShape;
 
 let activeBridgeConnections: HeldConnection[] = [];
 
@@ -203,9 +209,13 @@ const mcpBridgeModule: NexusModule<Config> = {
           BRIDGE_INPUT_SHAPE,
           async (input) => {
             try {
+              const passthroughArgs =
+                input && typeof input === 'object' && 'arguments' in input
+                  ? ((input as { arguments?: Record<string, unknown> }).arguments ?? {})
+                  : (input as Record<string, unknown>);
               const result = await conn.client.callTool({
                 name: t.name,
-                arguments: input as Record<string, unknown>,
+                arguments: passthroughArgs,
               });
               return ok(serializeCallToolResult(result));
             } catch (error) {

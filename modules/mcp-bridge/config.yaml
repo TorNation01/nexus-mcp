@@ -1,14 +1,144 @@
 # Aggregate other MCP servers into Nexus. Each server entry gets RBAC module name `mcp-{id}`.
 # Restart Nexus after editing. See README.md and docs/CURSOR_MCP_SETUP.md.
+# Security policy for Forge:
+# - Connect no-secret/read-only servers immediately.
+# - Keep credentialed/high-risk servers disabled until scoped credentials and approval gates exist.
+# - Never place secrets in this file. Use wrappers or env injection from protected files.
 enabled: true
-servers: []
-# Example (stdio):
-#   - id: my-helper
-#     transport: stdio
-#     command: npx
-#     args: ["-y", "@some/mcp-package"]
-# Example (Streamable HTTP to another MCP):
-#   - id: remote-hub
-#     transport: streamableHttp
-#     url: https://mcp.example.com/mcp
-#     bearerToken: ${REMOTE_MCP_TOKEN}
+servers:
+  - id: openzeppelin
+    enabled: true
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@openzeppelin/contracts-mcp'
+
+  - id: filesystem
+    enabled: true
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-filesystem'
+      - /mnt/data
+      - /mnt/agents
+      - /opt
+      - /home
+
+  - id: memory
+    enabled: true
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-memory'
+
+  - id: sequential-thinking
+    enabled: true
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-sequential-thinking'
+
+  # Phase 1: foundation — connected now. No token configured yet, so GitHub calls that require auth will fail safe.
+  # Add a fine-scoped read-only token via a wrapper before enabling write tools.
+  - id: github
+    enabled: true
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-github'
+
+  # Phase 2: browser automation — connected now. Treat form submissions as human-approval actions.
+  - id: puppeteer
+    enabled: true
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@modelcontextprotocol/server-puppeteer'
+
+  # Credential/OAuth-gated backlog from Logos research. Disabled until scoped auth and approval gates are in place.
+  - id: cloudflare
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@cloudflare/mcp-server-cloudflare'
+
+  - id: google-workspace
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - mcp-google-workspace
+
+  - id: figma
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@anthropic/mcp-server-figma'
+
+  - id: reddit
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - mcp-server-reddit
+
+  - id: web3-evm
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - web3-mcp-server
+
+  - id: flow-evm
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@outblock/flow-evm-mcp-server'
+
+  - id: metamask
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - metamask-mcp
+
+  - id: whm
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - whm-mcp-server
+
+  - id: revolut
+    enabled: false
+    transport: stdio
+    command: npx
+    args:
+      - -y
+      - '@jeffnasseri/revolut-mcp'
+
+# Remote/OAuth MCPs to add after Nathan completes auth:
+# - vercel: OAuth remote URL from Vercel MCP docs
+# - paypal: PayPal remote MCP + merchant OAuth
+# - x-twitter: XMCP OAuth remote URL, or community package after API credentials
+# - namesilo: https://mcp.namesilo.com/ streamable HTTP auth
+# - wise: Pipedream MCP SSE auth
+# - wikipedia: install uvx/uv first, then uvx mcp-wiki (read-only)
+# Custom Forge connectors required: Facebook/Instagram Graph API, Reown, Ledger/Trezor read-only, Sintra, Kingdom Bank.

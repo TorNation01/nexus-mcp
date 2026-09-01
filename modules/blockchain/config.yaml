@@ -1,15 +1,124 @@
 enabled: true
-defaultChain: mainnet
+defaultChain: ethereum
 chains:
-  - name: mainnet
+  - name: ethereum
     chainId: 1
-    rpcUrl: ${EVM_RPC_MAINNET}
+    rpcUrl: https://ethereum-rpc.publicnode.com
     nativeSymbol: ETH
+    tokenListUrl: https://tokens.coingecko.com/ethereum/all.json
+  - name: bsc
+    chainId: 56
+    rpcUrl: https://bsc-dataseed1.bnbchain.org
+    nativeSymbol: BNB
+    tokenListUrl: https://tokens.coingecko.com/binance-smart-chain/all.json
+  - name: polygon
+    chainId: 137
+    rpcUrl: https://polygon-bor-rpc.publicnode.com
+    nativeSymbol: POL
+    tokenListUrl: https://tokens.coingecko.com/polygon-pos/all.json
   - name: base
     chainId: 8453
-    rpcUrl: ${EVM_RPC_BASE}
+    rpcUrl: https://mainnet.base.org
     nativeSymbol: ETH
+    tokenListUrl: https://tokens.coingecko.com/base/all.json
   - name: arbitrum
     chainId: 42161
-    rpcUrl: ${EVM_RPC_ARBITRUM}
+    rpcUrl: https://arb1.arbitrum.io/rpc
     nativeSymbol: ETH
+    tokenListUrl: https://tokens.coingecko.com/arbitrum-one/all.json
+  - name: optimism
+    chainId: 10
+    rpcUrl: https://mainnet.optimism.io
+    nativeSymbol: ETH
+    tokenListUrl: https://tokens.coingecko.com/optimistic-ethereum/all.json
+  - name: avalanche
+    chainId: 43114
+    rpcUrl: https://api.avax.network/ext/bc/C/rpc
+    nativeSymbol: AVAX
+    tokenListUrl: https://tokens.coingecko.com/avalanche/all.json
+  - name: gnosis
+    chainId: 100
+    rpcUrl: https://rpc.gnosischain.com
+    nativeSymbol: xDAI
+    tokenListUrl: https://tokens.coingecko.com/xdai/all.json
+  - name: celo
+    chainId: 42220
+    rpcUrl: https://forno.celo.org
+    nativeSymbol: CELO
+    tokenListUrl: https://tokens.coingecko.com/celo/all.json
+  - name: linea
+    chainId: 59144
+    rpcUrl: https://rpc.linea.build
+    nativeSymbol: ETH
+    tokenListUrl: https://tokens.coingecko.com/linea/all.json
+  - name: scroll
+    chainId: 534352
+    rpcUrl: https://rpc.scroll.io
+    nativeSymbol: ETH
+    tokenListUrl: https://tokens.coingecko.com/scroll/all.json
+  - name: mantle
+    chainId: 5000
+    rpcUrl: https://rpc.mantle.xyz
+    nativeSymbol: MNT
+    tokenListUrl: https://tokens.coingecko.com/mantle/all.json
+  - name: all-mainnet
+    chainId: 651940
+    rpcUrl: https://mainnet-rpc.alltra.global
+    nativeSymbol: ALL
+  - name: defi-oracle
+    chainId: 138
+    rpcUrl: https://rpc-http-pub.d-bis.org
+    nativeSymbol: ETH
+  - name: anakachain-settlement
+    chainId: 11011
+    rpcUrl: http://192.168.1.59:8545
+    nativeSymbol: ETH
+  - name: anakachain-asset
+    chainId: 11012
+    rpcUrl: http://192.168.1.59:8555
+    nativeSymbol: ETH
+  - name: anakachain-bridge
+    chainId: 11013
+    rpcUrl: http://192.168.1.59:8565
+    nativeSymbol: ETH
+  - name: anakachain-sovereign
+    chainId: 11014
+    rpcUrl: http://192.168.1.59:8575
+    nativeSymbol: ETH
+tokenLists:
+  - chain: ethereum
+    url: https://tokens.coingecko.com/ethereum/all.json
+    source: coingecko
+  - chain: bsc
+    url: https://tokens.coingecko.com/binance-smart-chain/all.json
+    source: coingecko
+  - chain: polygon
+    url: https://tokens.coingecko.com/polygon-pos/all.json
+    source: coingecko
+  - chain: base
+    url: https://tokens.coingecko.com/base/all.json
+    source: coingecko
+  - chain: arbitrum
+    url: https://tokens.coingecko.com/arbitrum-one/all.json
+    source: coingecko
+  - chain: optimism
+    url: https://tokens.coingecko.com/optimistic-ethereum/all.json
+    source: coingecko
+  - chain: avalanche
+    url: https://tokens.coingecko.com/avalanche/all.json
+    source: coingecko
+  - chain: gnosis
+    url: https://tokens.coingecko.com/xdai/all.json
+    source: coingecko
+  - chain: celo
+    url: https://tokens.coingecko.com/celo/all.json
+    source: coingecko
+  - chain: linea
+    url: https://tokens.coingecko.com/linea/all.json
+    source: coingecko
+  - chain: scroll
+    url: https://tokens.coingecko.com/scroll/all.json
+    source: coingecko
+  - chain: mantle
+    url: https://tokens.coingecko.com/mantle/all.json
+    source: coingecko

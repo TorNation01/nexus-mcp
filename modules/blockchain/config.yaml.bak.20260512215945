@@ -1,0 +1,15 @@
+enabled: true
+defaultChain: mainnet
+chains:
+  - name: mainnet
+    chainId: 1
+    rpcUrl: ${EVM_RPC_MAINNET}
+    nativeSymbol: ETH
+  - name: base
+    chainId: 8453
+    rpcUrl: ${EVM_RPC_BASE}
+    nativeSymbol: ETH
+  - name: arbitrum
+    chainId: 42161
+    rpcUrl: ${EVM_RPC_ARBITRUM}
+    nativeSymbol: ETH

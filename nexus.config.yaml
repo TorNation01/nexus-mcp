@@ -3,7 +3,6 @@ server:
   port: ${NEXUS_PORT}
   transport: ${NEXUS_TRANSPORT}
   logLevel: ${NEXUS_LOG_LEVEL}
-
 clients:
   - id: nathan-claude
     token: ${NATHAN_TOKEN}
@@ -23,15 +22,12 @@ clients:
   - id: evei
     token: ${EVEI_TOKEN}
     role: agent
-
 roles:
   admin:
     modules: "*"
   agent:
     modules:
       - system
-      - mcp-bridge
-      - mcp-*
       - telegram
       - email
       - notifications
@@ -39,17 +35,22 @@ roles:
       - github
       - web-search
       - memory
+      - blockchain
+      - mcp-bridge
+      - mcp-openzeppelin
+      - mcp-filesystem
+      - mcp-memory
+      - mcp-sequential-thinking
+      - mcp-github
+      - mcp-puppeteer
   infra:
     modules:
       - system
-      - mcp-bridge
-      - mcp-*
       - proxmox
       - docker
       - shell
       - filesystem
       - litellm
-
 rateLimits:
   default:
     requestsPerMinute: 120
@@ -65,12 +66,8 @@ rateLimits:
       requestsPerMinute: 10
       burst: 2
     blockchain:
-      requestsPerMinute: 30
-      burst: 5
-    mcp-bridge:
-      requestsPerMinute: 60
-      burst: 15
-
+      requestsPerMinute: 120
+      burst: 20
 modules:
   enabled:
     - system
@@ -86,8 +83,10 @@ modules:
     - github
     - supabase
     - blockchain
+    - mcp-bridge
     - m2c2
     - web-search
     - memory
-    - mcp-bridge
+    - web-scraper
   disabled: []
+
